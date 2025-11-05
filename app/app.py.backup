@@ -1,0 +1,50 @@
+from flask import Flask, render_template, jsonify
+from flask_socketio import SocketIO
+import time
+import threading
+from datetime import datetime
+import json
+
+# Import our network monitor
+import sys
+import os
+sys.path.append('scripts/utils')
+from network_monitor import NetworkMonitor
+
+# ======== ENHANCEMENT: ADD THIS IMPORT ========
+from api_endpoints import register_api_endpoints
+# ==============================================
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'ai_ids_secret_key_2024'
+socketio = SocketIO(app, cors_allowed_origins="*")
+
+# ======== ENHANCEMENT: REGISTER APIs ========
+register_api_endpoints(app)
+# ============================================
+
+# Global monitor instance
+monitor = None
+monitoring_active = False
+
+@app.route('/')
+def index():
+    """Main dashboard page"""
+    return render_template('dashboard.html')
+
+@app.route('/api/stats')
+def get_stats():
+    """Get current monitoring statistics"""
+    if monitor:
+        stats = monitor.get_monitoring_stats()
+        return jsonify(stats)
+    return jsonify({'error': 'Monitor not initialized'})
+
+# ... all your existing routes and socket events ...
+
+if __name__ == '__main__':
+    print("🚀 Starting AI-Driven IDS Dashboard...")
+    print("📊 Access the dashboard at: http://localhost:5001")
+    print("🛑 Press Ctrl+C to stop the server")
+    
+    socketio.run(app, host='0.0.0.0', port=5001, debug=True)

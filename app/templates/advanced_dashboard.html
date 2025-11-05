@@ -1,0 +1,80 @@
+<!-- Advanced Dashboard with Real-time Maps -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced AI IDS Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 100vh;
+        }
+        .map-container {
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .attack-flow {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .flow-line {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="map-container" id="attackMap"></div>
+        <div class="attack-flow" id="attackFlow">
+            <h3>🌐 Live Attack Flow</h3>
+        </div>
+    </div>
+
+    <script>
+        // Initialize attack map
+        const map = L.map('attackMap').setView([20, 0], 2);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Simulate attack markers (in real system, this would come from IP geolocation)
+        function addAttackMarker(lat, lng, type, severity) {
+            const color = severity === 'HIGH' ? 'red' : 'orange';
+            const marker = L.circleMarker([lat, lng], {
+                color: color,
+                fillColor: color,
+                radius: 10
+            }).addTo(map);
+            
+            marker.bindPopup(`<b>${type} Attack</b><br>Severity: ${severity}`);
+            
+            // Add to attack flow
+            const flowItem = document.createElement('div');
+            flowItem.className = 'flow-line';
+            flowItem.innerHTML = `
+                <span style="color: ${color}">●</span>
+                ${type} attack from (${lat.toFixed(2)}, ${lng.toFixed(2)})
+                <span style="margin-left: auto; color: ${color}">${severity}</span>
+            `;
+            document.getElementById('attackFlow').appendChild(flowItem);
+        }
+
+        // Simulate some attacks
+        setTimeout(() => addAttackMarker(40.7128, -74.0060, 'DDoS', 'HIGH'), 1000);
+        setTimeout(() => addAttackMarker(51.5074, -0.1278, 'Brute Force', 'MEDIUM'), 3000);
+        setTimeout(() => addAttackMarker(35.6762, 139.6503, 'Port Scan', 'HIGH'), 5000);
+    </script>
+</body>
+</html>

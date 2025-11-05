@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2025-11-05 19:18:45",
+    "type": "bruteforce",
+    "severity": "HIGH",
+    "message": "SSH brute force detected",
+    "confidence": 0.95,
+    "source_port": 12345,
+    "target_port": 22
+  },
+  {
+    "timestamp": "2025-11-05 19:18:45",
+    "type": "dos",
+    "severity": "CRITICAL",
+    "message": "DDoS attack detected",
+    "confidence": 0.98,
+    "source_port": 54321,
+    "target_port": 80
+  },
+  {
+    "timestamp": "2025-11-05 19:18:45",
+    "type": "port_scan",
+    "severity": "MEDIUM",
+    "message": "Port scanning detected",
+    "confidence": 0.87,
+    "source_port": 33333,
+    "target_port": 443
+  }
+]
